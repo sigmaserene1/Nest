@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Current
+- [ ] Correct README and Circle Alliance technical status from current code and independent network reads; provide a documentation-only review diff and check results.
 - [x] Record network/contract/read evidence and identified financial blockers in the production audit; no transaction-certification claim.
 - [x] Implement network isolation, invite/bridge confirmation and explicit sponsorship-policy fixes; 34 tests and targeted library lint pass.
 - [x] Prepare deployment instructions, read-only audit script and final verification report; platform build OK, repository lint still fails.
