@@ -1,257 +1,159 @@
 <div align="center">
+<img src=".github/assets/nest-readme.svg" alt="Nest — Shared treasury. Clear every balance." width="100%">
 
-<img src=".github/assets/nest-readme.svg" alt="Nest — Shared treasury. Clear every balance. USDC-native coordination on Arc." width="100%">
-
-<br>
-
-**[Live App](https://nestarc.xyz)** · **[Docs](https://docs.nestarc.xyz/)** · **[The Product](#the-product)** · **[Architecture](#architecture)** · **[Quickstart](#quickstart)** · **[Contracts](#deployed-contracts)**
-
-<br>
-
-[![Arc](https://img.shields.io/badge/Arc-Mainnet_%2B_Testnet-8b7cff?style=flat-square)](https://docs.arc.io)
-[![USDC](https://img.shields.io/badge/Settlement-USDC-2775ca?style=flat-square)](./contracts/ExpenseManager.sol)
-[![TanStack Start](https://img.shields.io/badge/TanStack-Start-e85b67?style=flat-square)](./src/routes)
-[![React](https://img.shields.io/badge/React-19-61dafb?style=flat-square)](./package.json)
-[![Solidity](https://img.shields.io/badge/Contracts-Solidity-8b7cff?style=flat-square)](./contracts)
-[![Readiness](https://img.shields.io/badge/Production-readiness_under_review-f4c46b?style=flat-square)](./docs/arc-production-audit.md)
-
+**[Live application](https://nestarc.xyz)** · **[Documentation](https://docs.nestarc.xyz/)** · **[Technical status](docs/circle-alliance-technical-status.md)**
 </div>
 
-<br>
+## 1. Project overview
 
-> Shared money should come with a shared picture. **Nest brings expenses, USDC settlement and treasury coordination into one Arc-native workspace** — with wallet-owned accounts, onchain financial state and transaction-linked receipts.
+Nest is an independently developed shared-finance and treasury application for groups, teams, and communities on Arc. It combines shared expense records, wallet-to-wallet USDC settlement, and a separate pooled-treasury implementation.
 
-The original household ledger stays intact. A separate treasury layer extends Nest to teams, collectives and project groups without silently migrating existing rooms.
+**Status as of 2026-11-23:** ExpenseManager deployment and selected reads are verified on Arc Mainnet and Testnet. Treasury V3 and Bridge Registry deployments and selected reads are verified on Testnet; their Mainnet addresses are not configured in the checked defaults. Funded payment, bridge, and wallet-restoration flows have **not** been verified end to end in this review. Nest is not represented as a registered company, regulated financial institution, independently audited protocol, or production-ready service.
 
-**Read the status before using real funds:** Mainnet ExpenseManager code and reads have been checked; funded Mainnet flows remain unverified. Treasury V3 and Bridge Registry have Testnet deployments, but no configured Mainnet deployments. Nest is **not production-certified or independently audited**.
+## 2. What Nest does
 
----
+- Organizes groups into shared rooms/workspaces with wallet-based membership.
+- Records expenses and participant shares, displays obligations, and coordinates settlement.
+- Settles recorded shares in USDC from the debtor's wallet directly to the expense payer.
+- Implements treasury deposits, payment proposals, recurring payments, milestone escrow, and delegated budgets in a separate contract.
+- Integrates wallet connections, Privy email wallets, legacy Circle wallet support, and provider-dependent USDC bridging.
 
-## The Product
+Recording an expense does not transfer funds or prove an underlying purchase. A direct transfer does not automatically clear expense shares. Treasury deposits enter a workspace-accounted balance in a shared contract, not a separate wallet or investment share for each group.
 
-| Shared expenses | Treasury coordination | Cross-chain USDC |
-| :--- | :--- | :--- |
-| Rooms, wallet invitations and member shares | Pooled deposits and payment proposals | LI.FI routing and Circle App Kit |
-| Equal or custom expense allocations | Manager approval thresholds | CCTP/native-USDC routes where available |
-| Net balances and counterparty settlement | Recurring payouts, milestones and budgets | Source and destination delivery evidence |
-| **ExpenseManager · both Arc networks** | **Treasury V3 · Testnet deployment** | **Provider-dependent routes** |
+## 3. Current product capabilities
 
-### Shared expenses — a ledger everyone can inspect
+| Capability | Current implementation | Verification boundary |
+| --- | --- | --- |
+| Shared expenses, membership, settlement | ExpenseManager contract and app screens | Code and selected reads verified on both Arc networks; funded flows unverified |
+| Member/group funding | Treasury V3 USDC deposits | Testnet contract/read verification; no configured Mainnet deployment |
+| Treasury permissions and payment proposals | Owner/manager/member roles and configurable approval threshold | Local test source exists; not universally multisig-controlled |
+| Recurring payouts, escrow, budgets | Treasury V3 contract and treasury screen | Testnet deployment; permission and funded-flow acceptance outstanding |
+| Batch settlement and credit | Experimental Business V2 contract and selected dedicated-screen actions | Deployment and end-to-end verification not established; not treasury batch payroll |
+| Cross-chain USDC | Circle App Kit and LI.FI execution paths | Route/provider dependent; no bridge delivery exercised in this review |
+| Email accounts | Native Privy EVM creation/restoration; separate legacy Circle support | Hosted settings, OTP completion and restoration unverified here |
+| Receipts and history | Arc event reads plus optional account/bridge caches | Cached or registry-submitted metadata is not independently verified delivery evidence |
 
-Create a room, invite wallet addresses and record who paid what. ExpenseManager stores members, obligations, shares and settlement activity on Arc. `settleWith` clears open shares owed to one counterparty; approved USDC moves from the caller to the expense payer rather than entering a pooled Nest balance.
+See the [feature verification matrix](docs/circle-alliance-technical-status.md#b-feature-verification) for evidence and blockers.
 
-- Equal or custom member allocations.
-- Onchain net positions and settlement events.
-- Network-tagged invitations; legacy invitations resolve only to Testnet.
-- Transaction-linked receipts and selected-network explorer links.
+## 4. Arc Mainnet and Testnet status
 
-**Source:** [`contracts/ExpenseManager.sol`](./contracts/ExpenseManager.sol) · [`src/lib/chain`](./src/lib/chain)
+Fresh read-only checks on **2026-11-23 UTC** verified the following canonical deployments. No funds were moved.
 
-### Treasury — pooled funds with explicit permissions
+| Contract | Arc Testnet · 5042002 | Arc Mainnet · 5042 |
+| --- | --- | --- |
+| ExpenseManager | `0x709cbad88162b999882788155cde79ade46a6d42` — code/read checks passed | Same numeric address, separate state — code/read checks passed |
+| NestTreasuryV3 | `0x1173776512ae96af2a480a8a1898df8582489425` — code/read checks passed | Not configured in checked defaults |
+| NestBridgeRegistry | `0x2dd392fc3f6b10e5520c309164216351f4f7c27b` — code/read checks passed | Not configured in checked defaults |
+| NestBusinessV2 | Optional environment configuration; deployment not established | Optional environment configuration; deployment not established |
 
-Treasury V3 adds shared deposits, N-of-M payment proposals, recurring payouts, milestone escrow and revocable member budgets. It is separate from the legacy expense ledger.
+The existing Mainnet ExpenseManager deployment receipt was independently checked: successful creation at block **21,213,840**, transaction `0xd367e5453d125232831614154cf2c3621886a2ff71ca3a0ddc7914d0ba1c36e7`. This is **deployment evidence, not a successful user payment**. Code is absent at the Testnet Treasury/Registry addresses on Mainnet; do not reuse those addresses there.
 
-**Important governance limits:** the owner can withdraw available funds through an emergency path; individual managers can create recurring payments and budget policies; historical approvals require governance review. These controls are not a promise that every outflow requires multiple approvals. Recurring execution needs a caller, not an autonomous timer.
+The live website is available, but website availability does not establish all Mainnet features are operational. Source defaults permit Mainnet ExpenseManager writes with runtime safeguards; actual funded user-flow success remains unverified. Hosted build-time overrides and provider configuration were not independently established. [Evidence and scope](docs/circle-alliance-technical-status.md#a-network-status).
 
-**Source:** [`contracts/NestTreasuryV3.sol`](./contracts/NestTreasuryV3.sol) · [`src/routes/app.treasury.tsx`](./src/routes/app.treasury.tsx)
+## 5. Circle integrations
 
-### Bridge — delivery, not just a source transaction
+| Product | Actual use | Limits |
+| --- | --- | --- |
+| USDC | Expense settlement, direct payments and treasury token accounting | Arc ERC-20 interface checked; funded product flows unverified |
+| User-Controlled Wallets | Legacy Circle OTP/social sessions, wallet challenges, contract execution and signing | Not the current new-email wallet provider; hosted operation unverified |
+| App Kit + viem adapter | USDC bridge estimation/execution and swap requests | Installed and called in source; not evidence of every available route/token |
+| CCTP | USDC burn/mint transport integration and chain configuration | Successful cross-chain transfer not verified here |
+| Gas Station / Paymaster | No verified hosted integration or policy established | App-operated relaying/testnet funding must not be described as Circle-managed sponsorship |
 
-Nest integrates LI.FI and Circle App Kit for supported USDC routes. Quotes are checked against the requested chains, tokens and amount. Refunded, partial, pending and approval-only outcomes must not become completed receipts.
+New email sign-in creates/restores **Privy embedded EVM wallets**, not Circle wallets. The legacy Privy-to-Circle compatibility function is not the current primary onboarding flow. See [Circle integration evidence](docs/circle-alliance-technical-status.md#c-circle-products).
 
-Circle results require successful burn and mint evidence; LI.FI completion requires a completed destination transfer. Availability depends on the provider, selected environment and chain pair — there is no guarantee that every chain or displayed token can be bridged.
+## 6. Supported networks and tokens
 
-Bridge history is wallet- and environment-scoped. NestBridgeRegistry stores caller-submitted transfer metadata; **it does not independently prove execution on another chain**. Historic registry entries are not independently certified delivery evidence.
+| Setting | Arc Mainnet | Arc Testnet |
+| --- | --- | --- |
+| Chain ID | `5042` | `5042002` |
+| Public RPC | `https://rpc.mainnet.arc.io` | `https://rpc.testnet.arc.io` |
+| Explorer | [explorer.arc.io](https://explorer.arc.io) | [explorer.testnet.arc.io](https://explorer.testnet.arc.io) |
+| USDC ERC-20 | `0x3600000000000000000000000000000000000000` | Same address; independent balances/state |
+| ERC-20 accounting | 6 decimals | 6 decimals |
+| Native gas accounting | USDC, 18 decimals | USDC, 18 decimals |
 
-**Source:** [`src/lib/lifi.ts`](./src/lib/lifi.ts) · [`src/lib/circle-bridge.ts`](./src/lib/circle-bridge.ts) · [`contracts/NestBridgeRegistry.sol`](./contracts/NestBridgeRegistry.sol)
+Direct Circle bridge code declares Arc routes with Ethereum, Base, Avalanche, Arbitrum, Optimism, Polygon and corresponding testnets, within the **same** environment. LI.FI routes depend on its current capabilities and quotes; a chain selector is not a compatibility guarantee.
 
-### Accounts — connect a wallet or continue with email
+USDC is the implemented settlement token and direct Circle bridge token. The swap screen declares **EURC and cirBTC** alongside USDC, but issuer provenance, those configured token deployments, executable quotes and successful swaps were not established. Do not describe all displayed assets as verified Circle-supported routes. [Token configuration](src/lib/arc-swap-tokens.ts).
 
-External wallets connect through RainbowKit/Wagmi. New email sign-ins authenticate with **Privy**, creating or restoring an embedded EVM wallet directly. Legacy Circle wallet recovery remains separate to preserve older identities.
+## 7. Smart contract architecture
 
-Real OTP completion, restoration and authenticated financial flows still require end-to-end acceptance checks. Installing a wallet SDK does not establish that hosted provider settings are correct.
+- **[ExpenseManager](contracts/ExpenseManager.sol):** rooms, membership, expense shares and direct debtor-to-payer settlement. `settleWith` clears open shares owed to one counterparty; it does not net reciprocal obligations.
+- **[NestTreasuryV3](contracts/NestTreasuryV3.sol):** pooled USDC with per-workspace available/reserved accounting, manager payment approvals, recurring execution, milestones and budgets. Owner emergency withdrawals and single-manager policy paths mean not every outflow requires multiple approvals. Recurring execution needs a caller.
+- **[NestBridgeRegistry](contracts/NestBridgeRegistry.sol):** caller-submitted transfer index. It neither transports funds nor independently verifies source/destination delivery.
+- **[NestBusinessV2](contracts/NestBusinessV2.sol):** experimental credit/delegated settlement model; separate from the primary ExpenseManager flow. No migration of old rooms is implied.
 
----
+The application uses TanStack Start, React, TypeScript, Wagmi/Viem and RainbowKit. Arc state/events are the financial ledger; optional account caches are not token custody or authoritative remote-chain proof. Source and deployment artifact equivalence remains a separate verification step.
 
-## Architecture
+## 8. Security and transaction model
 
-```mermaid
-flowchart TB
-    Users[Wallet and email users] --> App[Nest · TanStack Start / React]
-    Privy[Privy embedded EVM wallet] --> App
-    Legacy[Legacy Circle wallet recovery] --> App
-    App --> Reads[Selected-network Arc reads and events]
-    App --> Guard[Chain checks · deployed code · simulation]
-    Guard --> Expenses[ExpenseManager · expenses and settlement]
-    Guard --> Treasury[Treasury V3 · pooled funds and permissions]
-    App --> Bridge[LI.FI / Circle App Kit]
-    Bridge --> Remote[Source and destination chains]
-    App -.-> Registry[Bridge Registry · submitted transfer index]
-    App -.-> Cache[Optional rebuildable account cache]
-```
+Core ExpenseManager and Treasury write paths implement selected-chain checks, deployment checks, simulation and receipt-status handling. Network-tagged invites and environment-scoped bridge caches prevent several cross-network mistakes. LI.FI/Circle helpers reject partial, refunded or approval-only results as successful transport completion.
 
-**The state rule:** Arc contract state and transaction events are the financial ledger. Optional Lovable Cloud account caches improve loading and cross-device continuity; they do not hold wallet private keys or replace onchain balances. A bridge index row is not a substitute for source and destination execution evidence.
+These safeguards are **not an independent security audit** and do not certify all write paths or cached receipts. Known gaps include Business V2 write coverage, agent-history network separation, historic registry receipts and treasury governance acceptance.
 
-| Layer | Technology |
-| :--- | :--- |
-| Application | TanStack Start v1, TanStack Router, React 19, TypeScript |
-| Interface | Tailwind CSS 4, Radix UI, Lucide |
-| Wallet connections | Wagmi, Viem, RainbowKit |
-| Email wallet | Privy; separate legacy Circle path |
-| Bridge transport | Circle App Kit, CCTP-preferred routes, LI.FI |
-| Contracts | Solidity; ExpenseManager verification uses solc 0.8.28 |
-| Tooling | Vite, Bun, ESLint, Solidity test suites |
+App-operated EIP-3009 sponsorship supports bounded **USDC direct transfers**, not gasless ExpenseManager settlements or arbitrary contract calls. It defaults off and requires network-specific keys, recipient/value/gas policy and operational review. A separate Testnet onboarding funding path still uses the deployer key and optional anti-repeat storage; it is not a verified Circle Paymaster or strictly enforced lifetime grant. No keys or production settings were changed for this documentation review.
 
-## Repository Map
+## 9. Development and deployment instructions
 
-```text
-Nest/
-├── contracts/             Solidity ledgers, treasury and registry
-├── src/
-│   ├── routes/            Landing, app screens and server routes
-│   ├── components/        Nest interface and wallet bridges
-│   ├── lib/               Chain reads/writes, bridge and safety policies
-│   └── integrations/      Generated service integrations
-├── scripts/               Deployment, verification and read-only audit
-├── test/contracts/        Solidity contract tests
-├── docs/                  Production audit and deployment handoff
-└── .github/workflows/     Operator-triggered deployment workflow
-```
-
----
-
-## Quickstart
-
-**Use Nest:** open [nestarc.xyz](https://nestarc.xyz), connect a wallet or continue with email, and choose the intended Arc environment. Start with **Testnet**; its assets have no real-world monetary value.
-
-### Run locally
-
-From a checkout of this repository:
-
-```bash
-bun install
+```sh
+bun install --frozen-lockfile
 bun run dev
 ```
 
-Use the local URL printed by Vite. Wallet providers and optional services need their own configuration; never commit private keys or server credentials. The full network/deployment configuration is in the [deployment handoff](./docs/arc-mainnet-deployment.md).
+Use Testnet for development. Configure only the services you need; never commit secrets.
 
-<details>
-<summary><b>Safety regression tests</b></summary>
+Existing checks:
 
-```bash
-bun test src/lib/chain/*.test.js \
-  src/lib/lifi.test.js \
-  src/lib/bridge-history-scope.test.js \
-  src/lib/circle-bridge.test.js \
-  src/lib/gasless-policy.test.js \
-  src/lib/privy-wallet-policy.test.js \
-  src/lib/docs-domain.test.js
-```
-
-The 2026-11-20 audit recorded **34 passing tests across 9 files**. This covers selected safety rules, not every wallet, contract or funded transfer. Solidity suites live in `test/contracts` and require their own compatible toolchain and execution.
-
-</details>
-
-<details>
-<summary><b>Read-only network audit</b></summary>
-
-```bash
+```sh
+bun run lint
+bun test src/lib/chain/*.test.js src/lib/lifi.test.js src/lib/bridge-history-scope.test.js src/lib/circle-bridge.test.js src/lib/gasless-policy.test.js src/lib/privy-wallet-policy.test.js src/lib/docs-domain.test.js
 bun scripts/audit-arc-networks.mjs
+forge test -vvv
 ```
 
-Checks chain identity, deployed code, USDC decimals and selected contract reads. It does not sign, deploy or move funds. Missing Mainnet Treasury/Registry configuration produces a non-zero exit instead of a readiness claim.
+In a normal developer/CI environment, run the frontend TypeScript check configured in [.github/workflows/ci.yml](.github/workflows/ci.yml) and `bun run build`. This review used platform-managed build signals; no separate manual TypeScript or production build was run. Foundry requires its toolchain and `forge-std`; local mock-token tests do not certify live deployments. Foundry pins Solidity **0.8.24**, while Node deployment tooling uses **0.8.28**.
 
-</details>
+Read [deployment instructions](docs/arc-mainnet-deployment.md) before any operator-approved deployment. Preserve the existing ExpenseManager; replacements do not migrate rooms. Mainnet workflow is manually confirmed; some Testnet workflows also support commit-marker-gated push triggers. No workflow or deployment was run for this review.
 
-<details>
-<summary><b>Deployment and verification</b></summary>
+## 10. Environment variable configuration
 
-Follow the [Mainnet deployment instructions](./docs/arc-mainnet-deployment.md). The workflow deliberately skips redeploying ExpenseManager unless an operator explicitly requests a replacement. **A replacement does not migrate old rooms.**
+These are **names and purposes only**; no secrets or hosted configuration are exposed.
 
-Server-side sponsor keys must be separate from the deployment key. Keep Mainnet sponsorship disabled until recipient/value/gas policies, operational controls and funded acceptance checks are in place.
+| Public build-time variable | Purpose |
+| --- | --- |
+| `VITE_ARC_DEFAULT_NETWORK` | `testnet` by source default; explicit `mainnet` selects Mainnet |
+| `VITE_NEST_EXPENSE_MANAGER_MAINNET_ADDRESS` / `VITE_NEST_EXPENSE_MANAGER_MAINNET_BLOCK` | Optional overrides of the existing Mainnet ledger and creation block |
+| `VITE_NEST_TREASURY_V3_ADDRESS` / `VITE_NEST_TREASURY_V3_MAINNET_ADDRESS` | Testnet override / explicit verified Mainnet treasury address |
+| `VITE_NEST_BRIDGE_REGISTRY_ADDRESS` / `VITE_NEST_BRIDGE_REGISTRY_MAINNET_ADDRESS` | Testnet override / explicit verified Mainnet registry address |
+| `VITE_NEST_BUSINESS_V2_ADDRESS` / `VITE_NEST_BUSINESS_V2_MAINNET_ADDRESS` | Optional experimental deployments |
+| `VITE_PRIVY_APP_ID` | Public Privy app identifier |
+| `VITE_LIFI_INTEGRATOR` | LI.FI integrator attribution |
 
-</details>
+Server configuration uses `PRIVY_APP_ID`/`PRIVY_APP_SECRET`, legacy `CIRCLE_API_KEY`/`CIRCLE_APP_ID` and optional `CIRCLE_GOOGLE_CLIENT_ID`. Provider credentials must match the intended environment. Do not prefix private credentials with `VITE_`.
 
----
+For each `GASLESS_TESTNET` or `GASLESS_MAINNET` prefix, the relay reads `_ENABLED`, `_PRIVATE_KEY`, `_RECIPIENTS`, `_MAX_VALUE_UNITS` and `_MAX_GAS_UNITS`; production sponsorship must remain off until operational controls and funded acceptance pass. `DEPLOYER_PRIVATE_KEY`, `ARC_NETWORK`, `ARC_RPC_URL` and `CONFIRM_MAINNET_DEPLOY` belong to operator tooling, not browser configuration. [Full configuration cautions](docs/arc-mainnet-deployment.md).
 
-## Deployed Contracts
+The existing read-only audit hardcodes canonical ExpenseManager and Testnet Treasury/Registry addresses; it does not automatically represent every frontend override. Resolve and validate actual public build settings separately.
 
-Addresses below reflect the [read-only audit on 2026-11-20](./docs/arc-production-audit.md). Code presence and successful reads are not an independent security audit or verification of funded writes.
+## 11. Known limitations and roadmap
 
-### Arc Mainnet · `5042`
+1. Resolve treasury governance findings before Mainnet custody; deploy/configure missing Treasury/Registry only with operator approval.
+2. Verify funded expenses, deposits, settlements, bridge delivery and existing-wallet restoration independently on each network.
+3. Complete Business V2 write safeguards, cached-receipt verification and agent-history network isolation.
+4. Add durable sponsorship rate/budget/idempotency controls and isolate the onboarding sponsor from the deployer.
+5. Run Solidity tests and artifact/explorer-source checks; resolve full-repository lint and obtain release-specific CI evidence.
+6. Establish reliable adoption/payment metrics; room counts are not users or volume.
 
-| Contract | Address | Status |
-| :--- | :--- | :--- |
-| ExpenseManager | [`0x709cbad88162b999882788155cde79ade46a6d42`](https://explorer.arc.io/address/0x709cbad88162b999882788155cde79ade46a6d42) | Code/read checks passed; funded writes unverified |
-| NestTreasuryV3 | Not configured | Mainnet activation blocked |
-| NestBridgeRegistry | Not configured | Mainnet indexing blocked |
+Current checks: **34 safety tests passed**; full lint failed with **2,222 errors and 23 warnings**. Contract tests were not executable in this environment. See the [review report](docs/circle-alliance-review-report.md) for scope and exact results. Licensing terms are not established by a standalone license file in this checkout; a prior README's MIT label alone is not sufficient evidence.
 
-ExpenseManager creation block: **21,213,840**. The numeric address also exists on Testnet; the state is not shared.
+## 12. Links
 
-### Arc Testnet · `5042002`
-
-| Contract | Address | Purpose |
-| :--- | :--- | :--- |
-| ExpenseManager | [`0x709cbad88162b999882788155cde79ade46a6d42`](https://explorer.testnet.arc.io/address/0x709cbad88162b999882788155cde79ade46a6d42) | Rooms, members, obligations and settlement |
-| NestTreasuryV3 | [`0x1173776512ae96af2a480a8a1898df8582489425`](https://explorer.testnet.arc.io/address/0x1173776512ae96af2a480a8a1898df8582489425) | Shared deposits, proposals, milestones and budgets |
-| NestBridgeRegistry | [`0x2dd392fc3f6b10e5520c309164216351f4f7c27b`](https://explorer.testnet.arc.io/address/0x2dd392fc3f6b10e5520c309164216351f4f7c27b) | Submitted cross-chain transfer index |
-
-<details>
-<summary><b>Testnet deployment evidence</b></summary>
-
-| Contract | Block | Deployment transaction |
-| :--- | ---: | :--- |
-| Treasury V3 | 66,613,152 | `0x0dda929f9f6af4317c921ca01e913567cc2dc4c6bbb52fdb3f51e7fffe5bf720` |
-| Bridge Registry | 66,079,022 | `0xe811d4e8aee5a656ad4b0c65b1dfc9cf1cc2a53ce103eaadcdc3e09e9ec6c723` |
-
-Read checks do not certify explorer-source equivalence. Compiler artifact matching and independent contract review remain acceptance work.
-
-</details>
-
-## Network Configuration
-
-| Property | Arc Mainnet | Arc Testnet |
-| :--- | :--- | :--- |
-| Chain ID | `5042` | `5042002` |
-| RPC | `https://rpc.mainnet.arc.io` | `https://rpc.testnet.arc.io` |
-| Explorer | [explorer.arc.io](https://explorer.arc.io) | [explorer.testnet.arc.io](https://explorer.testnet.arc.io) |
-| USDC ERC-20 | `0x3600000000000000000000000000000000000000` | Same address, separate state |
-| ERC-20 decimals | **6** | **6** |
-| Native gas accounting | USDC, **18 decimals** | USDC, **18 decimals** |
-| Asset value | Real funds | Test assets only |
-
-The ERC-20 interface and native gas accounting use different decimal scales. Matching addresses never imply shared balances, room IDs or transaction history.
-
----
-
-## Security & Readiness
-
-**What is hardened:** selected-chain checks, deployed-code checks and simulation at core write boundaries; network-tagged invites and bridge caches; strict bridge completion classification; isolated, opt-in sponsorship policies.
-
-**What is not certified:** every business write path or cache, historic bridge registry receipts, full wallet restoration, real Mainnet payment delivery, provider sponsorship, treasury governance or independent contract security.
-
-- Treasury custody has explicit owner and manager powers; review them before depositing real funds.
-- Gasless authorization does not make all contract settlements free. Sponsorship defaults off and has no certified production rate limiter or daily gas budget.
-- Mainnet Treasury/Registry deployment and funded acceptance testing remain outstanding.
-- The 2026-11-20 platform build and targeted financial-library lint passed; full-repository lint failed. See the report for exact scope and remaining blockers.
-- `NestBusinessV2.sol` remains an **experimental** credit/session-policy path, separate from the primary product and legacy ledger.
-
-**Full evidence:** [Production audit](./docs/arc-production-audit.md) · [Deployment and acceptance checklist](./docs/arc-mainnet-deployment.md)
-
-## Contributing
-
-Keep financial changes small and testable. Preserve legacy wallet identities and room state, include the selected network in financial data, and never replace transaction evidence with demo values or optimistic completion labels. Include a regression test when changing a safety rule.
-
-## License
-
-MIT, as previously stated by this repository. A standalone license file is not currently included; review licensing before redistribution.
-
----
-
-<div align="center">
-
-**Shared treasury. Clear every balance.**
-
-[Open Nest](https://nestarc.xyz) · [Read the Docs](https://docs.nestarc.xyz/) · [Review the Audit](./docs/arc-production-audit.md)
-
-</div>
+- [Nest live application](https://nestarc.xyz)
+- [Technical documentation](https://docs.nestarc.xyz/) — separately maintained project
+- [User-provided GitHub repository](https://github.com/sigmaserene1/nest) — direct synchronization not verified here
+- [Circle Alliance technical status](docs/circle-alliance-technical-status.md)
+- [Historical Arc production audit](docs/arc-production-audit.md)
+- [Deployment and acceptance checklist](docs/arc-mainnet-deployment.md)
+- [Documentation review report](docs/circle-alliance-review-report.md)
+- [Arc documentation](https://docs.arc.io)
