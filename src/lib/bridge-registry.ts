@@ -14,7 +14,7 @@ function configuredAddress(environment: ArcEnvironment): Address | null {
   }
 
   const raw = String(
-    import.meta.env.VITE_NEST_BRIDGE_REGISTRY_MAINNET_ADDRESS ?? "",
+    import.meta.env.VITE_NEST_BRIDGE_REGISTRY_MAINNET_ADDRESS || "0x06fecb4c6deaa31856a55cc416b0c3a3261e9793",
   ).trim();
   return isAddress(raw) ? (raw as Address) : null;
 }

@@ -94,7 +94,7 @@ function TreasuryPage() {
 
   const configured =
     arc.environment === "mainnet"
-      ? (import.meta.env.VITE_NEST_TREASURY_V3_MAINNET_ADDRESS as string | undefined)
+      ? ((import.meta.env.VITE_NEST_TREASURY_V3_MAINNET_ADDRESS as string | undefined) || "0x8865220b7dbfe0e2afb178123827e816aa23c298")
       : ((import.meta.env.VITE_NEST_TREASURY_V3_ADDRESS as string | undefined) ??
         "0x1173776512ae96af2a480a8a1898df8582489425");
 
