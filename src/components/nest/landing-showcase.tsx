@@ -106,12 +106,14 @@ export function SplitPlayground({ onLaunch }: { onLaunch: () => void }) {
         </div>
       </div>
 
-      <div className="landing-ledger rounded-lg border border-border bg-card p-7 shadow-elevated">
+      <div className="landing-ledger rounded-lg border border-border bg-card shadow-elevated">
+        <div className="ledger-masthead">
         <div className="flex items-center justify-between">
           <p className="statement-kicker">Nest / Shared ledger</p>
           <span className="ledger-status" data-settled={settled}><span />{settled ? "Example settled" : "Split preview"}</span>
         </div>
         <div className="ledger-total-block"><div><h3>Dinner with friends</h3><p>Total expense · {people} members</p></div><p className="ledger-total tabular-nums">{amount.toFixed(2)}<small>USDC</small></p></div>
+        </div>
         <div className="ledger-columns"><span>Member / Role</span><span>Net balance · USDC</span></div>
         <ul className="ledger-rows">
           {NAMES.slice(0, people).map((n, i) => (
