@@ -106,22 +106,21 @@ export function SplitPlayground({ onLaunch }: { onLaunch: () => void }) {
         </div>
       </div>
 
-      <TiltCard className="landing-ledger rounded-lg border border-border bg-card p-7 shadow-elevated">
+      <div className="landing-ledger rounded-lg border border-border bg-card p-7 shadow-elevated">
         <div className="flex items-center justify-between">
-          <p className="text-sm font-semibold">Dinner with friends</p>
+          <p className="statement-kicker">Nest / Shared ledger</p>
           <span className="ledger-status" data-settled={settled}><span />{settled ? "Example settled" : "Split preview"}</span>
         </div>
-        <p className="mt-6 text-xs text-muted-foreground">Total expense</p>
-        <p className="mt-5 font-display text-5xl font-bold tabular-nums">{amount.toFixed(2)}<span className="ml-2 text-lg text-muted-foreground">USDC</span></p>
-        <div className="ledger-columns"><span>Member</span><span>Net balance · USDC</span></div>
+        <div className="ledger-total-block"><div><h3>Dinner with friends</h3><p>Total expense · {people} members</p></div><p className="ledger-total tabular-nums">{amount.toFixed(2)}<small>USDC</small></p></div>
+        <div className="ledger-columns"><span>Member / Role</span><span>Net balance · USDC</span></div>
         <ul className="ledger-rows">
           {NAMES.slice(0, people).map((n, i) => (
             <li key={n} className="split-row flex items-center justify-between gap-2" style={{ animationDelay: `${i * 40}ms` }}>
               <span className="flex items-center gap-3 text-sm font-semibold">
                 <span className="grid h-8 w-8 place-items-center rounded-full bg-brand-soft text-xs font-bold text-brand">{n[0]}</span>
-                {n}{i === 0 && <span className="text-[10px] font-bold uppercase text-muted-foreground">paid</span>}
+                <span className="ledger-member-name">{n}<small>{i === 0 ? "Expense payer" : "Member"}</small></span>
               </span>
-              <span className="flex items-center gap-2 font-mono text-sm font-bold tabular-nums">
+              <span className={`ledger-net flex items-center gap-2 font-display text-sm font-semibold tabular-nums ${i === 0 ? "text-foreground" : "text-muted-foreground"}`}>
                 {i === 0 ? `+${owed.toFixed(2)}` : `−${share.toFixed(2)}`}
                 {settled && i > 0 && <Check className="h-4 w-4 text-success" />}
               </span>
@@ -132,7 +131,7 @@ export function SplitPlayground({ onLaunch }: { onLaunch: () => void }) {
           <span>Each share</span>
           <span className="font-mono text-base font-bold text-foreground">{share.toFixed(2)} USDC</span>
         </div>
-      </TiltCard>
+      </div>
     </div>
   );
 }

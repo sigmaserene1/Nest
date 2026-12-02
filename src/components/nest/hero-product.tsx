@@ -13,7 +13,8 @@ const EXAMPLES = [
 export function HeroProduct() {
   const [example, setExample] = useState(0);
   const [stage, setStage] = useState<"bill" | "split" | "receipt">("bill");
-  const selected = EXAMPLES[example];
+  const selected = EXAMPLES[example] ?? EXAMPLES[0];
+  if (!selected) return null;
   const share = selected.total / 3;
   return (
     <div className="hero-product-stage hero-experience" aria-label="Interactive settlement example">
@@ -26,12 +27,14 @@ export function HeroProduct() {
         </div>
         <div className="hero-example-body">
           <div className="hero-example-amount">
-            <p className="text-xs text-muted-foreground">{stage === "receipt" ? "Everyone’s square" : `${selected.label} for three`}</p>
+            <span className="statement-kicker">Shared expense / 001</span>
+            <p className="hero-expense-title">{stage === "receipt" ? "Everyone’s square" : `${selected.label} for three`}</p>
             <p className="hero-example-total font-display font-semibold tabular-nums">{selected.total.toLocaleString()}<span>.00</span></p>
             <p className="flex items-center justify-center gap-2 text-xs text-muted-foreground"><img src={usdcLogo.url} alt="USDC" className="h-6 w-6" /> USDC</p>
             <p className="hero-example-members"><span className="hero-example-people" aria-hidden="true"><span>Y</span><span>M</span><span>L</span></span>3 members</p>
           </div>
           <div className="hero-example-result" aria-live="polite">
+            <div className="statement-section-title"><span>{stage === "receipt" ? "Settlement receipt" : "Member breakdown"}</span><span>03 members</span></div>
             {stage === "receipt" ? <div className="hero-mini-receipt" key="receipt">
               <div className="flex items-center justify-between"><ReceiptText className="h-5 w-5" /><span className="hero-receipt-stamp"><CheckCircle2 className="h-4 w-4" /> ALL SQUARE</span></div>
               <p className="mt-4 font-display text-lg font-semibold">Good times. No loose ends.</p>

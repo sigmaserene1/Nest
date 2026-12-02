@@ -1,7 +1,7 @@
 import { ArrowRight, Check } from "lucide-react";
 
 /** Illustrative mini-interfaces for landing feature cards. Never reads wallet or contract state. */
-const row = "flex items-center justify-between rounded-lg border border-border bg-background/70 px-3 py-2 text-xs";
+const row = "flex items-center justify-between gap-3 border-b border-border py-3 text-xs last:border-0";
 
 function Avatar({ l, tone }: { l: string; tone: string }) {
   return <span className={`grid h-6 w-6 place-items-center rounded-full text-[10px] font-bold ${tone}`}>{l}</span>;
@@ -11,7 +11,8 @@ export function FeatureVisual({ index }: { index: number }) {
   switch (index) {
     case 0:
       return (
-        <div className="fv-panel space-y-2">
+        <div className="fv-panel">
+          <div className="statement-section-title"><span>Expense ledger</span><span>USDC</span></div>
           {[
             ["M", "Rent · March", "1,800.00", "bg-brand-soft text-brand"],
             ["L", "Groceries", "86.40", "bg-success/15 text-success"],
@@ -19,7 +20,7 @@ export function FeatureVisual({ index }: { index: number }) {
           ].map(([l, t, a, tone], i) => (
             <div key={t} className={`${row} fv-row`} style={{ animationDelay: `${i * 90}ms` }}>
               <span className="flex items-center gap-2"><Avatar l={l} tone={tone} /> <span className="font-semibold">{t}</span></span>
-              <span className="font-mono tabular-nums">{a} <span className="text-muted-foreground">USDC</span></span>
+              <span className="font-display font-semibold tabular-nums">{a}</span>
             </div>
           ))}
         </div>

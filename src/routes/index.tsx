@@ -44,7 +44,7 @@ import { ThemeToggle } from "@/components/nest/theme-toggle";
 import { useArcEnvironment } from "@/lib/arc-network";
 import { SignInDialog } from "@/components/nest/sign-in-dialog";
 import { Button } from "@/components/ui/button";
-import { SplitPlayground, TiltCard } from "@/components/nest/landing-showcase";
+import { SplitPlayground } from "@/components/nest/landing-showcase";
 import { LandingMotion } from "@/components/nest/landing-motion";
 import { LandingHeadline } from "@/components/nest/landing-headline";
 import { LandingFlow } from "@/components/nest/landing-flow";
@@ -636,9 +636,8 @@ const BENTO = ["lg:col-span-4", "lg:col-span-2", "lg:col-span-2", "lg:col-span-4
 
 function FeatureCard({ feature, index }: { feature: Capability; index: number }) {
   return (
-    <TiltCard className="h-full rounded-2xl">
-      <article className="bento-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-6 sm:p-7">
-        <div className="bento-visual relative mb-6 rounded-xl border border-border p-4">
+      <article className="bento-card group relative flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card p-6 sm:p-7">
+        <div className="bento-visual relative mb-6">
           <FeatureVisual index={index - 1} />
         </div>
         <div className="flex items-center gap-3">
@@ -653,7 +652,6 @@ function FeatureCard({ feature, index }: { feature: Capability; index: number })
           {feature.proof}
         </div>
       </article>
-    </TiltCard>
   );
 }
 
