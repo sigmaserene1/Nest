@@ -10,8 +10,9 @@
  *
  * Usage:
  *   node scripts/verify-contract.mjs
- *   node scripts/verify-contract.mjs --dry-run      # compile + compare only
- *   node scripts/verify-contract.mjs --address 0x…  # override target
+ *   node scripts/verify-contract.mjs --dry-run          # compile + compare only
+ *   node scripts/verify-contract.mjs --network testnet  # verify the Testnet twin
+ *   node scripts/verify-contract.mjs --address 0x…      # override target
  */
 
 import fs from 'node:fs';
@@ -26,13 +27,13 @@ const ROOT = path.resolve(__dirname, '..');
 const CONFIG = {
   address: '0x709cbAd88162b999882788155cde79aDe46A6D42',
   contractName: 'ExpenseManager',
-  sourcePath: 'ExpenseManager.sol',
+  sourcePath: 'contracts/ExpenseManager.sol',
   compilerVersion: 'v0.8.28+commit.7893614a',
   license: 'mit',
   constructorArgs:
     '0000000000000000000000003600000000000000000000000000000000000000',
-  rpcUrl: 'https://rpc.testnet.arc.io',
-  explorerApi: 'https://testnet.arcscan.app/api',
+  rpcUrl: 'https://rpc.mainnet.arc.io',
+  explorerApi: 'https://explorer.arc.io/api',
   outDir: 'verification',
 };
 
@@ -42,6 +43,14 @@ const flag = (name) => {
   return i === -1 ? undefined : (args[i + 1] ?? true);
 };
 if (flag('address')) CONFIG.address = String(flag('address'));
+const NETWORK = String(flag('network') ?? 'mainnet').toLowerCase();
+if (NETWORK !== 'mainnet' && NETWORK !== 'testnet') {
+  throw new Error('--network must be either mainnet or testnet');
+}
+if (NETWORK === 'testnet') {
+  CONFIG.rpcUrl = 'https://rpc.testnet.arc.io';
+  CONFIG.explorerApi = 'https://testnet.arcscan.app/api';
+}
 const DRY_RUN = args.includes('--dry-run');
 
 /** Every settings combination worth trying, most likely first. */
@@ -177,7 +186,7 @@ async function isFullyVerified() {
 }
 
 async function main() {
-  console.log(`Target ${CONFIG.address} on Arc Testnet\n`);
+  console.log(`Target ${CONFIG.address} on Arc ${NETWORK === 'mainnet' ? 'Mainnet' : 'Testnet'}\n`);
   const onchain = await fetchOnchainRuntime();
   console.log(`Onchain runtime bytecode: ${onchain.length / 2} bytes\n`);
 
