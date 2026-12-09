@@ -106,46 +106,30 @@ export function SplitPlayground({ onLaunch }: { onLaunch: () => void }) {
         </div>
       </div>
 
-      <div className="lx-card lx-ledger" data-stage={settled ? "receipt" : "split"}>
-        <div className="lx-topbar">
-          <span className="lx-workspace"><span className="lx-mark"><Sparkles /></span>Dinner with friends</span>
-          <span className="lx-live" data-settled={settled}><span />{settled ? "Example settled" : "Split preview"}</span>
+      <div className="landing-ledger rounded-lg border border-border bg-card p-7 shadow-elevated">
+        <div className="flex items-center justify-between">
+          <p className="statement-kicker">Nest / Shared ledger</p>
+          <span className="ledger-status" data-settled={settled}><span />{settled ? "Example settled" : "Split preview"}</span>
         </div>
-        <div className="lx-ledger-head">
-          <div>
-            <p className="lx-eyebrow">Total expense</p>
-            <p className="lx-amount lx-amount-sm" key={amount}><span className="lx-amount-whole">{amount.toLocaleString("en-US")}</span><span className="lx-amount-cents">.00</span></p>
-          </div>
-          <div className="lx-ledger-meta">
-            <span className="lx-avatars" aria-hidden>{NAMES.slice(0, people).map((n, i) => <span key={n} className="lx-avatar" data-tone={i % 6}>{n[0]}</span>)}</span>
-            <small>{people} members · USDC</small>
-          </div>
-        </div>
-        <table className="lx-table lx-ledger-table">
-          <caption className="sr-only">Example net balances in USDC</caption>
-          <thead><tr><th scope="col">Member</th><th scope="col">Net balance</th></tr></thead>
-          <tbody>
-            {NAMES.slice(0, people).map((n, i) => (
-              <tr key={n} style={{ ["--d" as string]: `${i * 50}ms` }}>
-                <th scope="row">
-                  <span className="lx-member">
-                    <span className="lx-avatar" data-tone={i % 6}>{n[0]}</span>
-                    <span className="lx-member-text">{n}<small>{i === 0 ? "Paid the bill" : settled ? "Settled" : "Owes a share"}</small></span>
-                  </span>
-                </th>
-                <td>
-                  <span className="lx-net" data-positive={i === 0}>
-                    {i === 0 ? `+${owed.toFixed(2)}` : `−${share.toFixed(2)}`}
-                    {settled && i > 0 && <Check />}
-                  </span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <div className="lx-ledger-foot">
+        <div className="ledger-total-block"><div><h3>Dinner with friends</h3><p>Total expense · {people} members</p></div><p className="ledger-total tabular-nums">{amount.toFixed(2)}<small>USDC</small></p></div>
+        <div className="ledger-columns"><span>Member / Role</span><span>Net balance · USDC</span></div>
+        <ul className="ledger-rows">
+          {NAMES.slice(0, people).map((n, i) => (
+            <li key={n} className="split-row flex items-center justify-between gap-2" style={{ animationDelay: `${i * 40}ms` }}>
+              <span className="flex items-center gap-3 text-sm font-semibold">
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-brand-soft text-xs font-bold text-brand">{n[0]}</span>
+                <span className="ledger-member-name">{n}<small>{i === 0 ? "Expense payer" : "Member"}</small></span>
+              </span>
+              <span className={`ledger-net flex items-center gap-2 font-display text-sm font-semibold tabular-nums ${i === 0 ? "text-foreground" : "text-muted-foreground"}`}>
+                {i === 0 ? `+${owed.toFixed(2)}` : `−${share.toFixed(2)}`}
+                {settled && i > 0 && <Check className="h-4 w-4 text-success" />}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <div className="ledger-summary flex items-center justify-between text-xs font-semibold text-muted-foreground">
           <span>Each share</span>
-          <strong>{share.toFixed(2)} <small>USDC</small></strong>
+          <span className="font-mono text-base font-bold text-foreground">{share.toFixed(2)} USDC</span>
         </div>
       </div>
     </div>
