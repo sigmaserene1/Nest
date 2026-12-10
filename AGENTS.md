@@ -26,3 +26,4 @@
 - Invitation payloads and bridge caches carry the network identity; legacy unversioned invites resolve only to Testnet because both ExpenseManager deployments share a numeric address.
 - Relayer sponsorship uses separate per-network keys, explicit recipient/value/gas policies and defaults off; never reuse the deployment key for a public gas relay.
 - Bridge success requires completed destination delivery evidence; refunded, partial, pending and approval-only results must not become completed receipts.
+- Default new sessions to Mainnet and configure Privy for the selected Arc network; preserve explicit network preferences and legacy isolation so a presentation update never relabels Testnet funds as real assets.

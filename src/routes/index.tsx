@@ -61,17 +61,17 @@ export const Route = createFileRoute("/")({
   component: Landing,
   head: () => ({
     meta: [
-      { title: "Nest — Shared treasury and USDC settlement on Arc" },
+      { title: "Nest — Shared treasury and USDC settlement on Arc Mainnet" },
       {
         name: "description",
         content:
-          "Nest is a shared USDC treasury and settlement app on Arc. Pool funds, coordinate approvals, manage group obligations and settle payments in native USDC.",
+          "Nest is a shared USDC treasury and settlement app on Arc Mainnet. Pool funds, coordinate approvals, manage group obligations and settle payments in native USDC.",
       },
       { property: "og:title", content: "Nest — Shared treasury. Clear every balance." },
       {
         property: "og:description",
         content:
-          "Shared USDC treasury, approval-controlled payments, recurring payouts, delegated budgets, group obligations and transaction-linked settlement on Arc.",
+          "Shared USDC treasury, approval-controlled payments, recurring payouts, delegated budgets, group obligations and transaction-linked settlement on Arc Mainnet.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://nestarc.xyz/" },
@@ -80,7 +80,7 @@ export const Route = createFileRoute("/")({
       {
         name: "twitter:description",
         content:
-          "Pool USDC, coordinate treasury approvals, manage shared obligations and settle payments on Arc.",
+          "Pool USDC, coordinate treasury approvals, manage shared obligations and settle payments on Arc Mainnet.",
       },
     ],
     links: [{ rel: "canonical", href: "https://nestarc.xyz/" }],
@@ -666,7 +666,7 @@ const PROOF = [
   { label: "Settlement asset", value: "Native USDC" },
   { label: "Finality", value: "Sub-second" },
   { label: "CCTP domain", value: "26" },
-  { label: "Source testnets", value: "6" },
+  { label: "Network", value: "Arc Mainnet" },
 ];
 
 const CAPABILITIES: Capability[] = [
@@ -697,7 +697,7 @@ const CAPABILITIES: Capability[] = [
   {
     icon: RouteIcon,
     title: "Crosschain funding",
-    body: "Bring canonical USDC from six supported testnets through Circle CCTP v2 before settling on Arc.",
+    body: "Bring canonical USDC from supported Mainnet networks through Circle CCTP v2 when a route is available. Review provider fees before signing.",
     proof: "Burn, attest and mint",
   },
   {
@@ -791,7 +791,7 @@ const FAQS = [
   {
     question: "What is Nest?",
     answer:
-      "Nest is a group-finance protocol and application on Arc. Mainnet and Testnet are isolated so workspaces, balances and contract state never mix.",
+      "Nest is a group-finance application on Arc Mainnet. Track shared expenses, manage a group treasury and settle balances in native USDC. Workspaces and balances remain isolated by network.",
   },
   {
     question: "Is the roommate-expense product being removed?",
@@ -821,7 +821,7 @@ const FAQS = [
   {
     question: "Can members fund Nest from another chain?",
     answer:
-      "Yes on testnet. The current bridge flow uses Circle CCTP v2 to burn native testnet USDC on a supported source chain, retrieve Circle's attestation and mint canonical testnet USDC on Arc.",
+      "Yes, when a supported Mainnet route is available. Circle CCTP routes burn USDC on the source network and mint canonical USDC on the destination after attestation. Check the selected networks, provider, fees and destination delivery before treating a transfer as complete.",
   },
   {
     question: "What can an automated agent do?",
@@ -836,7 +836,7 @@ const FAQS = [
   {
     question: "Is the USDC shown in the app real money?",
     answer:
-      "No. Current balances and transactions use testnet USDC, which has no real-world monetary value. Users should verify the selected network before signing any transaction.",
+      "Yes. On Arc Mainnet, balances and payments use real USDC, and transactions can incur fees. The interactive landing examples are illustrations, not live balances. Always review the network, amount, recipient and approvals before signing.",
   },
 ];
 

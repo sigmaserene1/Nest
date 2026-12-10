@@ -60,8 +60,8 @@ export function PublicShell({
           <div>
             <NestLogo />
             <p className="mt-3 max-w-xl text-xs leading-5 text-muted-foreground">
-              Nest is an independent onchain group-finance application built on Arc. The current
-              public deployment includes testnet functionality; testnet assets have no real-world value.
+              Nest is an independent onchain group-finance application built on Arc Mainnet.
+              Mainnet payments use real USDC. Review addresses, amounts and fees before signing.
             </p>
             <div className="mt-3 flex flex-wrap gap-2 text-[11px] font-semibold">
               <span className="rounded-full border border-border bg-card px-2.5 py-1">Built on Arc</span>

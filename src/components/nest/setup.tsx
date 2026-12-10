@@ -158,9 +158,9 @@ export function RoomSetup() {
       <p className="mt-2 text-sm leading-6 text-muted-foreground">
         {isMainnet ? (
           <>
-            Arc keeps Testnet and Mainnet workspaces separate. Your existing Testnet workspace stays
-            unchanged; create this Mainnet workspace explicitly to start recording new onchain
-            activity there. Previous expenses and balances are not copied between networks.
+            Create a shared workspace on Arc Mainnet to record expenses and settle in real USDC.
+            Workspaces and balances from other networks stay separate and are not copied here.
+            Review each transaction before signing.
           </>
         ) : (
           <>

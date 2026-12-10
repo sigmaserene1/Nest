@@ -28,12 +28,12 @@ function PrivacyPage() {
       description="How the current Nest application handles wallet, authentication, onchain and browser-local information."
     >
       <article className="mx-auto max-w-3xl px-5 py-10 lg:px-8">
-        <p className="text-xs font-semibold text-muted-foreground">Last updated: October 7, 2026</p>
+        <p className="text-xs font-semibold text-muted-foreground">Last updated: December 10, 2026</p>
 
         <div className="mt-8 space-y-9 text-sm leading-7 text-muted-foreground">
           <Section title="1. Scope">
             This notice applies to the Nest web application at nestarc.xyz and describes the current
-            public testnet build. Nest is an independent software project and is not Arc or Circle.
+            public application on Arc Mainnet. Nest is an independent software project and is not Arc or Circle.
           </Section>
 
           <Section title="2. Information used by the app">

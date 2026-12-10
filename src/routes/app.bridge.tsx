@@ -862,7 +862,7 @@ function BridgePage() {
               </div>
               <div className="mt-2 text-xs text-muted-foreground">
                 {useCircleAppKitBridge
-                  ? "Arc Mainnet and Testnet routes use Circle App Kit CCTP directly when the selected pair is supported."
+                  ? `Routes to and from ${nestArcChain.name} use Circle App Kit CCTP directly when the selected pair is supported.`
                   : "LI.FI checks liquidity, approval target, bridge tool, and destination estimate before execution."}
               </div>
             </div>

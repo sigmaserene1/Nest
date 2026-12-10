@@ -8,10 +8,10 @@ export const Route = createFileRoute("/terms")({
       { title: "Terms of Use — Nest onchain group finance" },
       {
         name: "description",
-        content: "Review Nest's terms for shared expenses and USDC settlement on Arc, including wallet responsibilities, testnet limitations, network risks and third-party services.",
+        content: "Review Nest's terms for shared expenses and USDC settlement on Arc Mainnet, including real-asset payments, wallet responsibilities, network risks and third-party services.",
       },
       { property: "og:title", content: "Terms of Use — Nest onchain group finance" },
-      { property: "og:description", content: "Conditions for using Nest's shared-expense and USDC settlement tools, including wallet responsibilities, testnet limitations and onchain risks." },
+      { property: "og:description", content: "Conditions for using Nest's Arc Mainnet shared-expense and USDC settlement tools, including real-asset payments, wallet responsibilities and onchain risks." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://nestarc.xyz/terms" },
       { name: "twitter:card", content: "summary" },
@@ -25,16 +25,17 @@ function TermsPage() {
     <PublicShell
       eyebrow="Trust"
       title="Terms of use"
-      description="Important conditions for using the current Nest testnet application and its onchain features."
+      description="Important conditions for using Nest on Arc Mainnet and making real-asset onchain payments."
     >
       <article className="mx-auto max-w-3xl px-5 py-10 lg:px-8">
-        <p className="text-xs font-semibold text-muted-foreground">Last updated: October 7, 2026</p>
+        <p className="text-xs font-semibold text-muted-foreground">Last updated: December 10, 2026</p>
 
         <div className="mt-8 space-y-9 text-sm leading-7 text-muted-foreground">
-          <Section title="1. Testnet software">
-            The current public Nest deployment includes Arc Testnet functionality. Testnet tokens are
-            for development and testing and do not represent real-world money. Features can change,
-            reset or become unavailable as the network and application evolve.
+          <Section title="1. Mainnet software and real assets">
+            Nest supports Arc Mainnet. Mainnet USDC has real-world value, transactions may incur fees,
+            and confirmed onchain payments generally cannot be reversed by Nest. Review the selected
+            network, recipient, amount and approvals before signing. Features may change or become
+            unavailable as the network and application evolve.
           </Section>
 
           <Section title="2. No custody or financial advice">
@@ -52,7 +53,8 @@ function TermsPage() {
           <Section title="4. Smart-contract and network risk">
             Smart contracts, public RPC services, bridges, wallets and blockchain networks can contain
             bugs, experience downtime or behave unexpectedly. Test before relying on any workflow and
-            do not treat the current testnet build as audited production financial infrastructure.
+            do not treat contract source verification as a security audit or a guarantee of safety.
+            Treasury deposits and bridge transfers carry additional contract and provider risks.
           </Section>
 
           <Section title="5. Third-party services">
@@ -68,7 +70,7 @@ function TermsPage() {
           </Section>
 
           <Section title="7. Availability and changes">
-            Nest may modify, suspend or remove testnet features as the product changes. Documentation
+            Nest may modify, suspend or remove features as the product changes. Documentation
             reflects the current public build and may be updated when integrations or deployments change.
           </Section>
 

@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Current
+- [ ] Make the app and landing Mainnet-first; refresh public help/legal wording and verify default network behavior without mixing legacy network data.
 - [x] Refine landing tables and feature previews with editorial hierarchy and polished surfaces; phone/desktop checks pass in both themes, including split, receipt and sign-in.
 - [ ] Correct README and Circle Alliance technical status from current code and independent network reads; provide a documentation-only review diff and check results.
 - [x] Record network/contract/read evidence and identified financial blockers in the production audit; no transaction-certification claim.

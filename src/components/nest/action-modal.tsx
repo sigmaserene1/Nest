@@ -644,7 +644,7 @@ export function ActionModal({
                     ? `Everyone owes ${fmtUSD(perPerson)} — they can settle in USDC.`
                     : mode === "request"
                       ? "They'll see the request in their Nest and can settle in USDC."
-                      : "Confirmed on Arc Testnet.")}
+                      : `Confirmed on ${wallet.arcChain.name}.`)}
                 {stage === "failed" && (error || "Something went wrong.")}
               </p>
 

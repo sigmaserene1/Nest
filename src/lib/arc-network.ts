@@ -53,7 +53,7 @@ const STORAGE_KEY = "nest.arc.environment";
 const CHANGE_EVENT = "nest:arc-environment";
 const requestedDefault = String(import.meta.env.VITE_ARC_DEFAULT_NETWORK ?? "").toLowerCase();
 export const DEFAULT_ARC_ENVIRONMENT: ArcEnvironment =
-  requestedDefault === "mainnet" ? "mainnet" : "testnet";
+  requestedDefault === "testnet" ? "testnet" : "mainnet";
 
 export function getArcEnvironment(): ArcEnvironment {
   if (typeof window === "undefined") return DEFAULT_ARC_ENVIRONMENT;
