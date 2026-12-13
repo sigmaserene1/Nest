@@ -9,7 +9,7 @@ import { useNestChain } from "@/lib/chain/nest-chain";
 import { useNestWrites } from "@/lib/chain/writes";
 import { applyInvite, isAddress, resolveInvite, setContractAddress } from "@/lib/chain/config";
 import { readSignupDraft } from "@/lib/signup-draft";
-import { getPreviousArcEnvironment, setArcEnvironment, useArcEnvironment } from "@/lib/arc-network";
+import { clearPreviousArcEnvironment, getPreviousArcEnvironment, setArcEnvironment, useArcEnvironment } from "@/lib/arc-network";
 
 function Panel({ children }: { children: React.ReactNode }) {
   const environment = useArcEnvironment();
@@ -21,6 +21,7 @@ function Panel({ children }: { children: React.ReactNode }) {
     const previous = getPreviousArcEnvironment();
     if (previous && previous !== environment) {
       setArcEnvironment(previous);
+      clearPreviousArcEnvironment();
       return;
     }
     if (window.history.length > 1) window.history.back();

@@ -71,6 +71,10 @@ export function setArcEnvironment(environment: ArcEnvironment) {
 }
 
 /** Network the user switched away from most recently, if any. */
+export function clearPreviousArcEnvironment() {
+  if (typeof window !== "undefined") window.localStorage.removeItem(PREVIOUS_KEY);
+}
+
 export function getPreviousArcEnvironment(): ArcEnvironment | null {
   if (typeof window === "undefined") return null;
   const v = window.localStorage.getItem(PREVIOUS_KEY);
