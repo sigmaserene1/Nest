@@ -1,6 +1,6 @@
 // First-run workspace setup for Nest on Arc.
 
-import { Link } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { ExternalLink, Fuel, Loader2, LinkIcon, X } from "lucide-react";
 import { NestLogo } from "./logo";
@@ -9,23 +9,37 @@ import { useNestChain } from "@/lib/chain/nest-chain";
 import { useNestWrites } from "@/lib/chain/writes";
 import { applyInvite, isAddress, resolveInvite, setContractAddress } from "@/lib/chain/config";
 import { readSignupDraft } from "@/lib/signup-draft";
-import { useArcEnvironment } from "@/lib/arc-network";
+import { getPreviousArcEnvironment, setArcEnvironment, useArcEnvironment } from "@/lib/arc-network";
 
 function Panel({ children }: { children: React.ReactNode }) {
   const environment = useArcEnvironment();
+  const navigate = useNavigate();
+
+  // Closing setup returns to the network the user came from (so a new
+  // Mainnet switch with no workspace never traps them), otherwise home.
+  const close = () => {
+    const previous = getPreviousArcEnvironment();
+    if (previous && previous !== environment) {
+      setArcEnvironment(previous);
+      return;
+    }
+    if (window.history.length > 1) window.history.back();
+    else void navigate({ to: "/" });
+  };
 
   return (
     <div className="min-h-[100dvh] px-4 py-6 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:py-10">
       <div className="mx-auto w-full max-w-md">
         <div className="flex items-center justify-between">
           <div className="flex min-w-0 items-center gap-2">
-            <Link
-              to="/"
+            <button
+              type="button"
+              onClick={close}
               aria-label="Close setup and return to welcome"
               className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border/75 bg-card/85 text-muted-foreground shadow-sm transition hover:border-brand/30 hover:text-foreground active:scale-[0.96]"
             >
               <X className="h-4 w-4" />
-            </Link>
+            </button>
             <NestLogo />
           </div>
           <ArcBadge />

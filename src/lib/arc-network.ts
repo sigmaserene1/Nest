@@ -50,6 +50,7 @@ export const arcMainnet = defineChain({
 });
 
 const STORAGE_KEY = "nest.arc.environment";
+const PREVIOUS_KEY = "nest.arc.environment.previous";
 const CHANGE_EVENT = "nest:arc-environment";
 const requestedDefault = String(import.meta.env.VITE_ARC_DEFAULT_NETWORK ?? "").toLowerCase();
 export const DEFAULT_ARC_ENVIRONMENT: ArcEnvironment =
@@ -63,8 +64,17 @@ export function getArcEnvironment(): ArcEnvironment {
 
 export function setArcEnvironment(environment: ArcEnvironment) {
   if (typeof window === "undefined") return;
+  const current = getArcEnvironment();
+  if (current !== environment) window.localStorage.setItem(PREVIOUS_KEY, current);
   window.localStorage.setItem(STORAGE_KEY, environment);
   window.dispatchEvent(new Event(CHANGE_EVENT));
+}
+
+/** Network the user switched away from most recently, if any. */
+export function getPreviousArcEnvironment(): ArcEnvironment | null {
+  if (typeof window === "undefined") return null;
+  const v = window.localStorage.getItem(PREVIOUS_KEY);
+  return v === "mainnet" || v === "testnet" ? v : null;
 }
 
 function subscribe(listener: () => void) {
