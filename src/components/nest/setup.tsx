@@ -1,6 +1,6 @@
 // First-run workspace setup for Nest on Arc.
 
-import { useNavigate } from "@tanstack/react-router";
+import { useNavigate, useSearch } from "@tanstack/react-router";
 import { useState } from "react";
 import { ExternalLink, Fuel, Loader2, LinkIcon, X } from "lucide-react";
 import { NestLogo } from "./logo";
@@ -11,13 +11,19 @@ import { applyInvite, isAddress, resolveInvite, setContractAddress } from "@/lib
 import { readSignupDraft } from "@/lib/signup-draft";
 import { clearPreviousArcEnvironment, getPreviousArcEnvironment, setArcEnvironment, useArcEnvironment } from "@/lib/arc-network";
 
-function Panel({ children }: { children: React.ReactNode }) {
+function Panel({ children, returnTo }: { children: React.ReactNode; returnTo?: string | null }) {
   const environment = useArcEnvironment();
   const navigate = useNavigate();
 
-  // Closing setup returns to the network the user came from (so a new
-  // Mainnet switch with no workspace never traps them), otherwise home.
   const close = () => {
+    // Optional Mainnet setup always returns inside the authenticated app.
+    // It never reverts the selected network or sends someone to the landing page.
+    if (environment === "mainnet") {
+      void navigate({ href: returnTo ?? "/app", replace: true });
+      return;
+    }
+
+    // Preserve the legacy Testnet close behavior.
     const previous = getPreviousArcEnvironment();
     if (previous && previous !== environment) {
       setArcEnvironment(previous);
@@ -25,7 +31,7 @@ function Panel({ children }: { children: React.ReactNode }) {
       return;
     }
     if (window.history.length > 1) window.history.back();
-    else void navigate({ to: "/" });
+    else void navigate({ to: "/app" });
   };
 
   return (
@@ -36,7 +42,7 @@ function Panel({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={close}
-              aria-label="Close setup and return to welcome"
+              aria-label="Close workspace setup"
               className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border/75 bg-card/85 text-muted-foreground shadow-sm transition hover:border-brand/30 hover:text-foreground active:scale-[0.96]"
             >
               <X className="h-4 w-4" />
@@ -136,6 +142,8 @@ export function ContractSetup() {
  */
 export function RoomSetup() {
   const environment = useArcEnvironment();
+  const search = useSearch({ strict: false }) as { returnTo?: unknown };
+  const returnTo = search.returnTo;
   const isMainnet = environment === "mainnet";
   const { refresh } = useNestChain();
   const { createRoom } = useNestWrites();
@@ -163,7 +171,7 @@ export function RoomSetup() {
   };
 
   return (
-    <Panel>
+    <Panel returnTo={typeof returnTo === "string" ? returnTo : null}>
       <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-brand">
         {isMainnet ? "Mainnet workspace" : "First workspace"}
       </div>

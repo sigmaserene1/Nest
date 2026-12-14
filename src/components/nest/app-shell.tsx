@@ -408,14 +408,19 @@ export function AppShell({
             contractAddress &&
             rooms.length === 0 && (
               <div className="mb-3 rounded-2xl border border-sky-400/35 bg-sky-50 px-4 py-3 text-sky-950">
-                <div className="text-xs font-bold">
-                  Arc Mainnet connected · workspace migration pending
-                </div>
+                <div className="text-xs font-bold">Arc Mainnet connected · no workspace yet</div>
                 <p className="mt-1 text-[11px] leading-5">
-                  Your Nest session is preserved. The selected workspace
-                  {roomId ? ` #${roomId}` : ""} does not exist on the Mainnet contract yet,
-                  so onchain balances and expenses will appear after that workspace is created or migrated.
+                  Your account and other-network workspaces are unchanged. You can use Nest now,
+                  or create a Mainnet workspace when you’re ready to record shared expenses.
+                  {roomId ? ` The saved Testnet workspace #${roomId} remains separate.` : ""}
                 </p>
+                <Link
+                  to="/app/setup"
+                  search={{ returnTo: `${pathname}${searchStr}` }}
+                  className="mt-3 inline-flex min-h-9 items-center justify-center rounded-xl btn-gradient px-4 text-xs font-bold"
+                >
+                  Create workspace
+                </Link>
               </div>
             )}
         </div>

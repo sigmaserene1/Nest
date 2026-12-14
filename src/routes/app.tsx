@@ -12,6 +12,7 @@ import { useEmailAuth } from "@/lib/use-email-auth";
 import { SignInDialog } from "@/components/nest/sign-in-dialog";
 import { NestLogo } from "@/components/nest/logo";
 import { EXPENSE_MANAGER_ABI } from "@/contracts/expense-manager-artifact";
+import { workspaceGateFor } from "@/lib/workspace-access";
 
 const PENDING_INVITE = "nest.invite.pending";
 
@@ -222,17 +223,13 @@ export const Route = createFileRoute("/app")({
 function Gate() {
   const environment = useArcEnvironment();
   const { contractAddress, roomId, isLoading, isDemo } = useNestChain();
+  const gate = workspaceGateFor({ environment, contractAddress, roomId, isLoading, isDemo });
 
-  // Mainnet selection preserves the existing Nest session. If its contract
-  // has no workspace for this wallet yet, show the explicit creation flow
-  // without changing the Testnet workspace or auto-creating anything.
-  if (environment === "mainnet" && !contractAddress) return <Outlet />;
-  if (!contractAddress) return <ContractSetup />;
-  // During an RPC outage we cannot read room membership — show the app in
-  // read-only demo mode instead of bouncing people to the setup screen.
-  if (isDemo) return <Outlet />;
-  if (!roomId && !isLoading) return <RoomSetup />;
-  if (!roomId) return null;
+  // Mainnet accounts remain usable with any balance and with no workspace.
+  // Workspace creation is available explicitly at /app/setup instead.
+  if (gate === "contract-setup") return <ContractSetup />;
+  if (gate === "room-setup") return <RoomSetup />;
+  if (gate === "loading") return null;
   return <Outlet />;
 }
 

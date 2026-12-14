@@ -27,6 +27,7 @@ import { Route as AppMembersRouteImport } from './routes/app.members'
 import { Route as AppProfileRouteImport } from './routes/app.profile'
 import { Route as AppReceiptsRouteImport } from './routes/app.receipts'
 import { Route as AppSettleRouteImport } from './routes/app.settle'
+import { Route as AppSetupRouteImport } from './routes/app.setup'
 import { Route as AppSwapRouteImport } from './routes/app.swap'
 import { Route as AppSyndicateRouteImport } from './routes/app.syndicate'
 import { Route as AppTreasuryRouteImport } from './routes/app.treasury'
@@ -122,6 +123,11 @@ const AppSettleRoute = AppSettleRouteImport.update({
   path: '/settle',
   getParentRoute: () => AppRoute,
 } as any)
+const AppSetupRoute = AppSetupRouteImport.update({
+  id: '/setup',
+  path: '/setup',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppSwapRoute = AppSwapRouteImport.update({
   id: '/swap',
   path: '/swap',
@@ -162,6 +168,7 @@ export interface FileRoutesByFullPath {
   '/app/profile': typeof AppProfileRoute
   '/app/receipts': typeof AppReceiptsRoute
   '/app/settle': typeof AppSettleRoute
+  '/app/setup': typeof AppSetupRoute
   '/app/swap': typeof AppSwapRoute
   '/app/syndicate': typeof AppSyndicateRoute
   '/app/treasury': typeof AppTreasuryRoute
@@ -185,6 +192,7 @@ export interface FileRoutesByTo {
   '/app/profile': typeof AppProfileRoute
   '/app/receipts': typeof AppReceiptsRoute
   '/app/settle': typeof AppSettleRoute
+  '/app/setup': typeof AppSetupRoute
   '/app/swap': typeof AppSwapRoute
   '/app/syndicate': typeof AppSyndicateRoute
   '/app/treasury': typeof AppTreasuryRoute
@@ -210,6 +218,7 @@ export interface FileRoutesById {
   '/app/profile': typeof AppProfileRoute
   '/app/receipts': typeof AppReceiptsRoute
   '/app/settle': typeof AppSettleRoute
+  '/app/setup': typeof AppSetupRoute
   '/app/swap': typeof AppSwapRoute
   '/app/syndicate': typeof AppSyndicateRoute
   '/app/treasury': typeof AppTreasuryRoute
@@ -236,6 +245,7 @@ export interface FileRouteTypes {
     | '/app/profile'
     | '/app/receipts'
     | '/app/settle'
+    | '/app/setup'
     | '/app/swap'
     | '/app/syndicate'
     | '/app/treasury'
@@ -259,6 +269,7 @@ export interface FileRouteTypes {
     | '/app/profile'
     | '/app/receipts'
     | '/app/settle'
+    | '/app/setup'
     | '/app/swap'
     | '/app/syndicate'
     | '/app/treasury'
@@ -283,6 +294,7 @@ export interface FileRouteTypes {
     | '/app/profile'
     | '/app/receipts'
     | '/app/settle'
+    | '/app/setup'
     | '/app/swap'
     | '/app/syndicate'
     | '/app/treasury'
@@ -428,6 +440,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSettleRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/setup': {
+      id: '/app/setup'
+      path: '/setup'
+      fullPath: '/app/setup'
+      preLoaderRoute: typeof AppSetupRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/swap': {
       id: '/app/swap'
       path: '/swap'
@@ -471,6 +490,7 @@ interface AppRouteChildren {
   AppProfileRoute: typeof AppProfileRoute
   AppReceiptsRoute: typeof AppReceiptsRoute
   AppSettleRoute: typeof AppSettleRoute
+  AppSetupRoute: typeof AppSetupRoute
   AppSwapRoute: typeof AppSwapRoute
   AppSyndicateRoute: typeof AppSyndicateRoute
   AppTreasuryRoute: typeof AppTreasuryRoute
@@ -489,6 +509,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppProfileRoute: AppProfileRoute,
   AppReceiptsRoute: AppReceiptsRoute,
   AppSettleRoute: AppSettleRoute,
+  AppSetupRoute: AppSetupRoute,
   AppSwapRoute: AppSwapRoute,
   AppSyndicateRoute: AppSyndicateRoute,
   AppTreasuryRoute: AppTreasuryRoute,
