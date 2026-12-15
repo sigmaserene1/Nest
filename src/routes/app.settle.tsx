@@ -8,6 +8,7 @@ import { useComputedBalances, useMe } from "@/lib/chain/nest-chain";
 import { ActionModal } from "@/components/nest/action-modal";
 import { useArcWallet } from "@/hooks/use-arc-wallet";
 import { Shield, Zap, ArrowRight, ArrowDownToLine } from "lucide-react";
+import { settlementFundingAction } from "@/lib/settlement-access";
 
 export const Route = createFileRoute("/app/settle")({
   component: Settle,
@@ -30,6 +31,7 @@ function Settle() {
   const total = mine.reduce((s, d) => s + d.amount, 0);
   const wallet = useArcWallet();
   const shortfall = Math.max(0, total - wallet.usdcBalance);
+  const fundingAction = settlementFundingAction({ isConnected: wallet.isConnected, shortfall });
   const [active, setActive] = useState<Debt | null>(null);
   const [queue, setQueue] = useState(false);
   const [freeSend, setFreeSend] = useState(false);
@@ -71,15 +73,10 @@ function Settle() {
             <div className="mt-3 flex items-center gap-2 text-xs text-background/70">
               <Zap className="h-3.5 w-3.5 text-brand" /> Instant on Arc · ~$0.001 fee
             </div>
-            {wallet.isConnected && shortfall > 0 && wallet.environment === "testnet" && (
+            {fundingAction && (
               <Link
                 to="/app/bridge"
-                search={{
-                  from: "base",
-                  to: "arc",
-                  amount: shortfall.toFixed(6),
-                  returnTo: "/app/settle",
-                }}
+                search={fundingAction}
                 className="mt-4 flex items-center justify-between rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-xs font-bold text-background transition hover:bg-white/15"
               >
                 <span>
@@ -91,21 +88,27 @@ function Settle() {
                 <ArrowDownToLine className="h-4 w-4" />
               </Link>
             )}
-            <button
-              onClick={settle}
-              disabled={shortfall > 0}
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-2xl btn-gradient py-4 text-sm font-bold disabled:opacity-60"
-            >
-              {mine.length === 0 ? (
-                "Send USDC to a roommate"
-              ) : shortfall > 0 ? (
-                `Bridge ${fmtUSD(shortfall)} USDC first`
-              ) : mine.length > 1 ? (
-                `Settle all onchain · ${fmtUSD(total)}`
-              ) : (
-                `Pay ${getMember(mine[0].toId).name.split(" ")[0]} ${fmtUSD(mine[0].amount)}`
-              )}
-            </button>
+            {fundingAction ? (
+              <Link
+                to="/app/bridge"
+                search={fundingAction}
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-2xl btn-gradient py-4 text-sm font-bold"
+              >
+                Bridge {fmtUSD(shortfall)} USDC first
+              </Link>
+            ) : (
+              <button
+                onClick={settle}
+                disabled={shortfall > 0}
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-2xl btn-gradient py-4 text-sm font-bold disabled:opacity-60"
+              >
+                {mine.length === 0
+                  ? "Send USDC to a roommate"
+                  : mine.length > 1
+                    ? `Settle all onchain · ${fmtUSD(total)}`
+                    : `Pay ${getMember(mine[0].toId).name.split(" ")[0]} ${fmtUSD(mine[0].amount)}`}
+              </button>
+            )}
           </Card>
 
 

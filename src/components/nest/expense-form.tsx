@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { MemberAvatar } from "./avatar";
-import { categoryMeta, type Expense } from "@/lib/nest-data";
+import { categoryMeta, getMember, type Expense } from "@/lib/nest-data";
 import { useMembers, useMe, useNestChain } from "@/lib/chain/nest-chain";
 
 const categories = Object.keys(categoryMeta) as Expense["category"][];
@@ -10,9 +10,7 @@ export type ExpenseInput = {
   title: string;
   amount: number;
   category: Expense["category"];
-  payerId: string;
   splitAmong: string[];
-  note?: string;
 };
 
 export function ExpenseForm({
@@ -30,11 +28,10 @@ export function ExpenseForm({
   const [title, setTitle] = useState(initial?.title ?? "");
   const [amount, setAmount] = useState(initial ? String(initial.amount) : "");
   const [category, setCategory] = useState<Expense["category"]>(initial?.category ?? "Other");
-  const [payerId, setPayerId] = useState(initial?.payerId ?? currentUserId);
   const [selected, setSelected] = useState<Set<string>>(
     new Set(initial?.splitAmong ?? members.map((m) => m.id)),
   );
-  const [note, setNote] = useState(initial?.note ?? "");
+  const payer = getMember(currentUserId);
 
   const toggle = (id: string) => {
     const next = new Set(selected);
@@ -72,9 +69,7 @@ export function ExpenseForm({
       title: title.trim(),
       amount: amt,
       category,
-      payerId,
       splitAmong: Array.from(selected),
-      note: note.trim() || undefined,
     });
   };
 
@@ -128,18 +123,10 @@ export function ExpenseForm({
       </Field>
 
       <Field label="Paid by">
-        <div className="flex flex-wrap gap-2">
-          {members.map((m) => (
-            <button
-              key={m.id}
-              type="button"
-              onClick={() => setPayerId(m.id)}
-              className={`flex min-h-9 items-center gap-2 rounded-full py-2 pl-2 pr-3.5 text-xs font-semibold transition ${payerId === m.id ? "bg-foreground text-background" : "bg-muted/70 text-muted-foreground"}`}
-            >
-              <MemberAvatar member={m} size={22} />
-              {m.name.split(" ")[0]}
-            </button>
-          ))}
+        <div className="flex min-h-12 items-center gap-2 rounded-2xl border border-border bg-muted/50 px-4 py-3">
+          <MemberAvatar member={payer} size={24} />
+          <span className="text-sm font-semibold">{payer.name}</span>
+          <span className="ml-auto text-xs text-muted-foreground">Connected wallet</span>
         </div>
       </Field>
 
@@ -157,17 +144,6 @@ export function ExpenseForm({
             </button>
           ))}
         </div>
-      </Field>
-
-      <Field label="Note (optional)">
-        <input
-          value={note}
-          onChange={(e) => setNote(e.target.value)}
-          placeholder="Add a note…"
-          autoComplete="off"
-          onFocus={(event) => keepFocusedFieldVisible(event.currentTarget)}
-          className="min-h-12 w-full scroll-m-24 rounded-2xl border border-border bg-background/75 px-4 py-3 text-base outline-none transition focus:border-brand/40 focus:ring-2 focus:ring-brand/15 sm:text-sm"
-        />
       </Field>
 
       {isDemo && (

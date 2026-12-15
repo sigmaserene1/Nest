@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Current
+- [ ] Audit every main app area for confirmed unfinished or broken essentials; fix only verified gaps without redesigning Nest.
 - [ ] Remove the Mainnet zero-balance/no-workspace lock for new and existing accounts; verify optional setup, safe close, reconnect and network switching while preserving Testnet.
 - [ ] Make the app and landing Mainnet-first; refresh public help/legal wording and verify default network behavior without mixing legacy network data.
 - [x] Refine landing tables and feature previews with editorial hierarchy and polished surfaces; phone/desktop checks pass in both themes, including split, receipt and sign-in.

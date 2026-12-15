@@ -33,3 +33,9 @@ export function safeAppReturnPath(value: unknown): string | null {
     return null;
   }
 }
+
+/** Standalone setup exits after success; the legacy Testnet gate only unmounts. */
+export function workspaceSetupSuccessPath(pathname: string, returnTo: unknown): string | null {
+  if (pathname !== "/app/setup") return null;
+  return safeAppReturnPath(returnTo) ?? "/app";
+}

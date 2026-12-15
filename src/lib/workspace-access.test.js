@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { safeAppReturnPath, workspaceGateFor } from "./workspace-access.ts";
+import { safeAppReturnPath, workspaceGateFor, workspaceSetupSuccessPath } from "./workspace-access.ts";
 
 const noWorkspace = {
   contractAddress: "0x709cbad88162b999882788155cde79ade46a6d42",
@@ -34,4 +34,15 @@ test("workspace setup never uses the landing page or an external page as its ret
   expect(safeAppReturnPath("/")).toBeNull();
   expect(safeAppReturnPath("https://example.com")).toBeNull();
   expect(safeAppReturnPath(undefined)).toBeNull();
+});
+
+test("standalone workspace creation returns to the previous app page after success", () => {
+  expect(workspaceSetupSuccessPath("/app/setup", "/app/expenses?filter=open")).toBe(
+    "/app/expenses?filter=open",
+  );
+  expect(workspaceSetupSuccessPath("/app/setup", undefined)).toBe("/app");
+});
+
+test("legacy gated workspace creation stays on the page that unmounts setup", () => {
+  expect(workspaceSetupSuccessPath("/app/expenses", "/app/members")).toBeNull();
 });

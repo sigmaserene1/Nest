@@ -1,6 +1,6 @@
 // First-run workspace setup for Nest on Arc.
 
-import { useNavigate, useSearch } from "@tanstack/react-router";
+import { useLocation, useNavigate, useSearch } from "@tanstack/react-router";
 import { useState } from "react";
 import { ExternalLink, Fuel, Loader2, LinkIcon, X } from "lucide-react";
 import { NestLogo } from "./logo";
@@ -10,6 +10,7 @@ import { useNestWrites } from "@/lib/chain/writes";
 import { applyInvite, isAddress, resolveInvite, setContractAddress } from "@/lib/chain/config";
 import { readSignupDraft } from "@/lib/signup-draft";
 import { clearPreviousArcEnvironment, getPreviousArcEnvironment, setArcEnvironment, useArcEnvironment } from "@/lib/arc-network";
+import { workspaceSetupSuccessPath } from "@/lib/workspace-access";
 
 function Panel({ children, returnTo }: { children: React.ReactNode; returnTo?: string | null }) {
   const environment = useArcEnvironment();
@@ -144,6 +145,8 @@ export function RoomSetup() {
   const environment = useArcEnvironment();
   const search = useSearch({ strict: false }) as { returnTo?: unknown };
   const returnTo = search.returnTo;
+  const location = useLocation();
+  const navigate = useNavigate();
   const isMainnet = environment === "mainnet";
   const { refresh } = useNestChain();
   const { createRoom } = useNestWrites();
@@ -164,6 +167,9 @@ export function RoomSetup() {
     try {
       await createRoom(name);
       await refresh();
+      const successPath = workspaceSetupSuccessPath(location.pathname, returnTo);
+      if (successPath) await navigate({ href: successPath, replace: true });
+      else setCreating(false);
     } catch (e) {
       setError((e as Error).message.split("\n")[0]);
       setCreating(false);
