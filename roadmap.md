@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Current
+- [ ] Remove the landing-page example workspace and local bill simulator, including their Try it navigation; verify the landing and launch flow on phone and desktop.
 - [x] Audit every main app area for confirmed unfinished or broken essentials; fix setup completion, Mainnet funding navigation and misleading expense inputs; 13 tests and phone flows pass.
 - [x] Remove the Mainnet zero-balance/no-workspace lock for new and existing accounts; optional setup, safe close, reconnect, network switching and phone flows verified while preserving Testnet.
 - [ ] Make the app and landing Mainnet-first; refresh public help/legal wording and verify default network behavior without mixing legacy network data.

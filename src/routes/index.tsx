@@ -1,7 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { useAccount, useConnect } from "wagmi";
-import { HeroProduct } from "@/components/nest/hero-product";
 import { useConnectModal } from "@rainbow-me/rainbowkit";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -44,14 +43,12 @@ import { ThemeToggle } from "@/components/nest/theme-toggle";
 import { useArcEnvironment } from "@/lib/arc-network";
 import { SignInDialog } from "@/components/nest/sign-in-dialog";
 import { Button } from "@/components/ui/button";
-import { SplitPlayground } from "@/components/nest/landing-showcase";
 import { LandingMotion } from "@/components/nest/landing-motion";
 import { LandingHeadline } from "@/components/nest/landing-headline";
 import { LandingFlow } from "@/components/nest/landing-flow";
 import { FeatureVisual } from "@/components/nest/feature-visuals";
 
 const NAV_LINKS = [
-  { label: "Try it", href: "#try" },
   { label: "How it works", href: "#flow" },
   { label: "Use cases", href: "#use-cases" },
   { label: "FAQ", href: "#faq" },
@@ -325,7 +322,6 @@ function Landing() {
             </div>
             {connectIssue && <p role="alert" className="mx-auto mt-3 max-w-lg text-xs font-semibold text-brand">{connectIssue}</p>}
           </div>
-          <div className="hero-preview relative z-10 mx-auto max-w-4xl px-5"><HeroProduct /></div>
           <div className="hero-caption relative z-10 mx-auto mt-6 flex max-w-4xl items-center justify-between px-6 pb-7 text-[10px] font-medium text-muted-foreground sm:text-xs">
             <span className="flex items-center gap-2"><LockKeyhole className="h-3.5 w-3.5" /> Your wallet. Your money.</span>
             <span className="flex items-center gap-2"><CircleDollarSign className="h-3.5 w-3.5 text-info" /> Native USDC</span>
@@ -343,14 +339,6 @@ function Landing() {
               </div>
             ))}
           </dl>
-        </section>
-
-        <section id="try" className="scroll-mt-32 px-5 py-24 sm:scroll-mt-24 sm:py-32 lg:px-8">
-          <div className="mx-auto max-w-7xl">
-            <Reveal>
-              <SplitPlayground onLaunch={enter} />
-            </Reveal>
-          </div>
         </section>
 
         <section id="protocol" className="scroll-mt-32 px-5 py-24 sm:scroll-mt-24 sm:py-32 lg:px-8">
