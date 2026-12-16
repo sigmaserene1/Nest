@@ -1,8 +1,8 @@
 # Roadmap
 
 ## Current
-- [ ] Audit every main app area for confirmed unfinished or broken essentials; fix only verified gaps without redesigning Nest.
-- [ ] Remove the Mainnet zero-balance/no-workspace lock for new and existing accounts; verify optional setup, safe close, reconnect and network switching while preserving Testnet.
+- [x] Audit every main app area for confirmed unfinished or broken essentials; fix setup completion, Mainnet funding navigation and misleading expense inputs; 13 tests and phone flows pass.
+- [x] Remove the Mainnet zero-balance/no-workspace lock for new and existing accounts; optional setup, safe close, reconnect, network switching and phone flows verified while preserving Testnet.
 - [ ] Make the app and landing Mainnet-first; refresh public help/legal wording and verify default network behavior without mixing legacy network data.
 - [x] Refine landing tables and feature previews with editorial hierarchy and polished surfaces; phone/desktop checks pass in both themes, including split, receipt and sign-in.
 - [ ] Correct README and Circle Alliance technical status from current code and independent network reads; provide a documentation-only review diff and check results.
