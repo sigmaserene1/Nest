@@ -86,7 +86,7 @@ export function Reveal({
   );
 }
 
-/** Plain formatted number. Motion is handled by the surrounding card/layout. */
+/** Animate the exact formatted value, never a misleading intermediate balance. */
 export function AnimatedNumber({
   value,
   decimals = 2,
@@ -101,14 +101,13 @@ export function AnimatedNumber({
   className?: string;
 }) {
   const n = Number.isFinite(value) ? value : 0;
+  const formatted = `${prefix}${n.toLocaleString("en-US", {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  })}${suffix}`;
   return (
-    <span className={className} suppressHydrationWarning>
-      {prefix}
-      {n.toLocaleString("en-US", {
-        minimumFractionDigits: decimals,
-        maximumFractionDigits: decimals,
-      })}
-      {suffix}
+    <span key={formatted} className={`nest-number ${className ?? ""}`} suppressHydrationWarning>
+      {formatted}
     </span>
   );
 }

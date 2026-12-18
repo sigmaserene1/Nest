@@ -115,7 +115,8 @@ function NavItem({
     <Link
       to={to}
       preload={eager ? "render" : "intent"}
-      className={`group flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-semibold transition-[background-color,color,transform,box-shadow] duration-150 ease-out active:scale-[0.985] ${
+      data-active={active}
+      className={`nest-nav-link group flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-semibold transition-[background-color,color,transform,box-shadow] duration-150 ease-out active:scale-[0.985] ${
         active
           ? "bg-nav-active text-nav-active-foreground shadow-sm"
           : "text-nav-foreground hover:bg-muted hover:text-foreground"
@@ -146,7 +147,8 @@ function BottomTab({
     <Link
       to={to}
       preload="render"
-      className="group flex min-w-0 flex-1 flex-col items-center gap-1 py-1.5 transition-transform duration-150 ease-out active:scale-[0.96]"
+      data-active={active}
+      className="nest-bottom-tab group flex min-w-0 flex-1 flex-col items-center gap-1 py-1.5 transition-transform duration-150 ease-out active:scale-[0.96]"
     >
       <span
         className={`grid h-9 w-11 place-items-center rounded-2xl transition-all duration-150 ease-out ${active ? "scale-105 bg-brand/10 text-brand shadow-sm dark:bg-nav-active dark:text-nav-active-foreground" : "text-nav-foreground group-active:scale-95"}`}
@@ -432,7 +434,7 @@ export function AppShell({
           </div>
         )}
         <main className="mobile-safe-main mx-auto max-w-6xl px-4 pt-3 sm:px-6 sm:pt-4 lg:px-8 lg:pb-12">
-          <PageTransition>{children}</PageTransition>
+          <PageTransition key={pathname}>{children}</PageTransition>
         </main>
       </div>
 

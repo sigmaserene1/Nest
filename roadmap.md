@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Current
+- [x] Upgrade shared app motion with staggered content, navigation feedback and exact-value balance transitions; desktop/phone/reduced-motion navigation and viewport-anchored payment-sheet checks pass with a read-only browser wallet; build OK.
 - [x] Remove the landing-page example workspace and local bill simulator, including their Try it navigation; phone/desktop rendering and desktop Launch app sign-in pass.
 - [x] Audit every main app area for confirmed unfinished or broken essentials; fix setup completion, Mainnet funding navigation and misleading expense inputs; 13 tests and phone flows pass.
 - [x] Remove the Mainnet zero-balance/no-workspace lock for new and existing accounts; optional setup, safe close, reconnect, network switching and phone flows verified while preserving Testnet.

@@ -223,17 +223,68 @@
   }
 }
 
-/* Page content primes once on first paint so a tap never waits on a layer. */
+/* Opacity-only entrances: never trap nested fixed payment sheets in a
+   transformed ancestor. No forwards fill or retained stacking context. */
 .nest-page-transition {
-  animation: nest-fade 0.18s ease-out both;
+  animation: nest-fade 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nest-reveal {
+  animation: nest-fade 420ms ease-out backwards;
+  animation-delay: var(--nest-motion-delay, 0ms);
+}
+
+.nest-stagger > * {
+  animation: nest-fade 440ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--nest-stagger-delay, 0ms) + var(--nest-item-delay, 0ms));
+}
+.nest-stagger > :nth-child(2) { --nest-item-delay: 45ms; }
+.nest-stagger > :nth-child(3) { --nest-item-delay: 90ms; }
+.nest-stagger > :nth-child(4) { --nest-item-delay: 135ms; }
+.nest-stagger > :nth-child(5) { --nest-item-delay: 180ms; }
+.nest-stagger > :nth-child(n + 6) { --nest-item-delay: 225ms; }
+
+.nest-number {
+  display: inline-block;
+  animation: nest-number-in 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  font-variant-numeric: tabular-nums;
+}
+@keyframes nest-number-in {
+  from { opacity: 0.35; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.nest-nav-link[data-active="true"] > svg,
+.nest-bottom-tab[data-active="true"] > span > svg {
+  animation: nest-icon-in 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes nest-icon-in {
+  0% { transform: scale(0.8); }
+  55% { transform: scale(1.12); }
+  100% { transform: none; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .nest-tap:hover {
+    transform: translateY(-3px);
+  }
+  .app-canvas button:not(:disabled):hover > svg,
+  .app-canvas a[href]:hover > svg {
+    translate: 0 -1px;
+  }
+}
+.app-canvas button > svg,
+.app-canvas a[href] > svg {
+  transition: translate 180ms ease-out;
 }
 
 /* Instant press feedback for Tap-wrapped cards and buttons. */
 .nest-tap {
-  transition: transform 0.12s cubic-bezier(0.2, 0.9, 0.3, 1);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .nest-tap:active {
   transform: scale(0.98);
+  transition-duration: 90ms;
 }
 
 .dark {
@@ -837,6 +888,17 @@ html {
   .nest-page-transition {
     animation: none;
   }
+  .nest-reveal,
+  .nest-stagger > *,
+  .nest-number,
+  .nest-nav-link[data-active="true"] > svg,
+  .nest-bottom-tab[data-active="true"] > span > svg {
+    animation: none;
+  }
+  .nest-tap:active {
+    transform: none;
+  }
+  html { scroll-behavior: auto; }
 }
 
 
