@@ -287,6 +287,35 @@
   transition-duration: 90ms;
 }
 
+/* App controls ease back after a press, without animating layout or
+   transforming page ancestors that contain fixed payment sheets. */
+.app-canvas :where(button, a[href]) {
+  transition-property: background-color, border-color, color, opacity, box-shadow, transform;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.app-canvas :where(button:not(:disabled), a[href]):active {
+  transform: scale(0.985);
+  transition-duration: 65ms;
+}
+.app-canvas :where(button:disabled, button[aria-disabled="true"], a[aria-disabled="true"]) {
+  transform: none;
+}
+.app-canvas :where(input:not([type="range"]), textarea, select) {
+  transition-property: border-color, background-color, box-shadow;
+  transition-duration: 180ms;
+  transition-timing-function: ease-out;
+}
+/* A control inside a motion card should receive just one press effect. */
+.app-canvas .nest-tap:has(:where(button, a[href]):active) {
+  transform: none;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .app-canvas .nest-tap:hover {
+    transform: translateY(-2px);
+  }
+}
+
 .dark {
   --background: #0e0d18;
   --foreground: #f3f3fa;
@@ -896,6 +925,10 @@ html {
     animation: none;
   }
   .nest-tap:active {
+    transform: none;
+  }
+  .app-canvas :where(button, a[href]):active,
+  .app-canvas .nest-tap:hover {
     transform: none;
   }
   html { scroll-behavior: auto; }
